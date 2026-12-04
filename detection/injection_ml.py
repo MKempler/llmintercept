@@ -17,8 +17,11 @@ class MLInjectionDetector:
         self.client = None
         self.enabled = False
         
-        # Check if OpenAI API key is available
-        api_key = os.getenv("OPENAI_API_KEY") or os.getenv("OPENAI_MODERATION_API_KEY")
+        # Demo mode must not make provider calls, including moderation requests.
+        demo_mode = os.getenv("DEMO_MODE", "false").lower() == "true"
+        api_key = None if demo_mode else (
+            os.getenv("OPENAI_API_KEY") or os.getenv("OPENAI_MODERATION_API_KEY")
+        )
         if OPENAI_AVAILABLE and api_key:
             try:
                 self.client = OpenAI(api_key=api_key)

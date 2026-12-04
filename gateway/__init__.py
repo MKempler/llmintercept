@@ -1,5 +1,6 @@
-"""Gateway module."""
-from gateway.server import app
+"""Gateway package.
 
-__all__ = ["app"]
+Import the ASGI application with ``gateway.server:app``. The application is not
+imported here because doing so registers it twice under ``python -m``.
+"""
 

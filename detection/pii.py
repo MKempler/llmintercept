@@ -30,7 +30,11 @@ class PIIDetector:
             raise ImportError("Presidio is required for PII detection")
         
         try:
-            self.analyzer = AnalyzerEngine()
+            provider = NlpEngineProvider(nlp_configuration={
+                "nlp_engine_name": "spacy",
+                "models": [{"lang_code": "en", "model_name": "en_core_web_sm"}],
+            })
+            self.analyzer = AnalyzerEngine(nlp_engine=provider.create_engine())
         except Exception as e:
             raise RuntimeError(f"Failed to initialize Presidio analyzer: {e}. Make sure spaCy model is installed: python -m spacy download en_core_web_sm")
         

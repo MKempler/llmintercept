@@ -295,7 +295,7 @@ function Settings() {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '16px' }}>
           <a
-            href="https://github.com/MKempler/llmintercept/blob/main/docs/SDK_QUICKSTART.md"
+            href="https://github.com/MKempler/llmintercept/blob/main/docs/SDK.md"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -320,12 +320,12 @@ function Settings() {
               SDK Quick Start
             </h4>
             <p style={{ margin: 0, fontSize: '14px', color: 'var(--gray)' }}>
-              Get started with the Python SDK in minutes. Drop-in replacement for OpenAI, Anthropic, and Google clients.
+              Use the Python clients with a local demo or a configured gateway.
             </p>
           </a>
 
           <a
-            href="https://github.com/MKempler/llmintercept/blob/main/docs/GATEWAY_INTEGRATION.md"
+            href="https://github.com/MKempler/llmintercept/blob/main/README.md#quick-start"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -355,7 +355,7 @@ function Settings() {
           </a>
 
           <a
-            href="https://github.com/MKempler/llmintercept/blob/main/browser-extension/INSTALLATION.md"
+            href="https://github.com/MKempler/llmintercept/blob/main/browser-extension/README.md"
             target="_blank"
             rel="noopener noreferrer"
             style={{
@@ -380,12 +380,12 @@ function Settings() {
               Browser Extension
             </h4>
             <p style={{ margin: 0, fontSize: '14px', color: 'var(--gray)' }}>
-              Protect employees using ChatGPT, Claude, and Gemini web interfaces. No code changes needed.
+              Review the experimental browser extension, setup instructions, and known limitations.
             </p>
           </a>
 
           <a
-            href="https://github.com/MKempler/llmintercept/blob/main/docs/CUSTOMER_ONBOARDING.md"
+            href="https://github.com/MKempler/llmintercept#llm-intercept"
             target="_blank"
             rel="noopener noreferrer"
             style={{

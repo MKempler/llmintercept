@@ -1,4 +1,4 @@
-from setuptools import setup, find_packages
+from setuptools import setup
 
 with open("README.md", "r", encoding="utf-8") as fh:
     long_description = fh.read()
@@ -11,15 +11,14 @@ setup(
     description="Security layer for LLM interactions - blocks secrets, PII, and prompt injection attacks",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/aifirewall",
-    packages=find_packages(exclude=["tests", "gateway", "detection", "policy", "audit_logging"]),
+    url="https://github.com/MKempler/llmintercept",
+    packages=["aifirewall", "sdk"],
     py_modules=[],
     classifiers=[
         "Development Status :: 4 - Beta",
         "Intended Audience :: Developers",
         "Topic :: Software Development :: Libraries :: Python Modules",
         "Topic :: Security",
-        "License :: OSI Approved :: MIT License",
         "Programming Language :: Python :: 3",
         "Programming Language :: Python :: 3.8",
         "Programming Language :: Python :: 3.9",
