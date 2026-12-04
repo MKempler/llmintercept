@@ -1,32 +1,16 @@
-#!/bin/bash
-# Quick script to run everything locally
+#!/usr/bin/env bash
+set -euo pipefail
 
-echo "🚀 Starting AI Prompt Firewall locally..."
-echo ""
+cd "$(dirname "$0")"
 
-# Check if venv exists
-if [ ! -d "venv" ]; then
-    echo "❌ Virtual environment not found!"
-    echo "Run: python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt"
+if [ ! -x "venv/bin/python" ]; then
+    printf '%s\n' 'Create the virtual environment first:'
+    printf '%s\n' '  python3 -m venv venv'
+    printf '%s\n' '  venv/bin/pip install -r requirements.txt'
+    printf '%s\n' '  venv/bin/python -m spacy download en_core_web_sm'
     exit 1
 fi
 
-# Activate venv
-source venv/bin/activate
-
-# Set demo mode
-export DEMO_MODE=true
-
-echo "✅ Starting gateway server..."
-echo "   Gateway will run on: http://localhost:8000"
-echo ""
-echo "📝 In another terminal, run:"
-echo "   python3 -m http.server 3000"
-echo ""
-echo "🌐 Then open: http://localhost:3000"
-echo ""
-echo "Press Ctrl+C to stop the gateway"
-echo ""
-
-# Start gateway
-python -m gateway.server
+export DEMO_MODE="${DEMO_MODE:-true}"
+printf 'Starting the gateway at http://localhost:8000 (DEMO_MODE=%s)\n' "$DEMO_MODE"
+exec venv/bin/python -m gateway.server

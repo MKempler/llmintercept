@@ -8,8 +8,9 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - DATABASE_URL=sqlite+aiosqlite:///./firewall.db
+      - DEMO_MODE=${DEMO_MODE:-true}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - DATABASE_URL=sqlite+aiosqlite:////app/data/firewall.db
     volumes:
       - ./data:/app/data
     command: uvicorn gateway.server:app --host 0.0.0.0 --port 8000
@@ -21,7 +22,7 @@ services:
     ports:
       - "3000:3000"
     environment:
-      - REACT_APP_API_URL=http://localhost:8000
+      - VITE_API_URL=http://localhost:8000
     depends_on:
       - gateway
 

@@ -1721,8 +1721,8 @@ async def chat_completions(
         # Use user's API key or fallback to environment variable
         api_key = user_api_key or OPENAI_API_KEY
         
-        # Demo mode: return mock responses without calling OpenAI
-        if demo_mode and not api_key:
+        # Demo mode always returns mock responses without calling OpenAI.
+        if demo_mode:
             prompt_text = "\n".join([msg.content for msg in request.messages])
             violations = detection_engine.scan(prompt_text, context=context)
             policy_result = policy_engine.evaluate(violations)
@@ -2264,8 +2264,8 @@ async def anthropic_messages(
         # Fallback to Authorization header if x-api-key not provided
         api_key = authorization.replace("Bearer ", "").replace("x-api-key ", "")
     
-    # Demo mode handling
-    if demo_mode and not api_key:
+    # Demo mode always returns mock responses without calling Anthropic.
+    if demo_mode:
         prompt_text = extract_prompt_text_anthropic([msg.dict() for msg in request.messages])
         violations, policy_result, violation_data = _scan_and_evaluate(prompt_text, request_id, start_time, "/v1/anthropic/messages")
         
@@ -2508,8 +2508,8 @@ async def google_generate_content(
     elif key:
         api_key = key
     
-    # Demo mode handling
-    if demo_mode and not api_key:
+    # Demo mode always returns mock responses without calling Google.
+    if demo_mode:
         prompt_text = extract_prompt_text_google([content.dict() for content in request.contents])
         violations, policy_result, violation_data = _scan_and_evaluate(prompt_text, request_id, start_time, f"/v1/google/models/{model}:generateContent")
         

@@ -59,4 +59,11 @@ Thumbs.db
 
 # Data
 data/
+trials.json
+
+# Local process files
+dashboard/.pids
+
+# Packaged browser extension
+browser-extension/*.zip
 

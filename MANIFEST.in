@@ -1,5 +1,4 @@
 include README.md
-include LICENSE
 recursive-include sdk *.py
 recursive-include sdk/examples *.py
 

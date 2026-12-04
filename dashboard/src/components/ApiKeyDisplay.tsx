@@ -294,7 +294,7 @@ response = client.chat.completions.create(
           </h4>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
             <a
-              href="https://github.com/MKempler/llmintercept/blob/main/docs/SDK_QUICKSTART.md"
+              href="https://github.com/MKempler/llmintercept/blob/main/docs/SDK.md"
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -319,7 +319,7 @@ response = client.chat.completions.create(
               SDK Quick Start
             </a>
             <a
-              href="https://github.com/MKempler/llmintercept/blob/main/docs/GATEWAY_INTEGRATION.md"
+              href="https://github.com/MKempler/llmintercept/blob/main/README.md#quick-start"
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -343,7 +343,7 @@ response = client.chat.completions.create(
               Gateway Integration
             </a>
             <a
-              href="https://github.com/MKempler/llmintercept/blob/main/browser-extension/INSTALLATION.md"
+              href="https://github.com/MKempler/llmintercept/blob/main/browser-extension/README.md"
               target="_blank"
               rel="noopener noreferrer"
               style={{
@@ -367,7 +367,7 @@ response = client.chat.completions.create(
               Browser Extension
             </a>
             <a
-              href="https://github.com/MKempler/llmintercept/blob/main/docs/CUSTOMER_ONBOARDING.md"
+              href="https://github.com/MKempler/llmintercept#llm-intercept"
               target="_blank"
               rel="noopener noreferrer"
               style={{

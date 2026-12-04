@@ -1,70 +1,23 @@
-# AI Prompt Firewall - Browser Extension
+# Browser extension
 
-Browser extension that automatically protects employees from leaking secrets, PII, and prompt injection attacks when using ChatGPT, Claude, Gemini, and other LLM services.
+Experimental Manifest V3 extension code for routing browser-based LLM API calls through a local or deployed LLM Intercept gateway.
 
-## Features
+This component has not been verified in Chrome. It is not ready to be relied on as a security control.
 
-- 🛡️ **Automatic Protection** - Intercepts requests before they reach LLM APIs
-- 🔒 **Blocks Secrets** - Prevents API keys, passwords, tokens from being sent
-- 👤 **PII Protection** - Detects and blocks SSN, emails, credit cards, phone numbers
-- 🚫 **Prompt Injection Defense** - Catches jailbreak attempts and injection attacks
-- 📊 **Statistics Tracking** - Tracks blocked/allowed requests
-- ⚙️ **Easy Configuration** - Simple gateway URL setup with connection testing
+## Known issues
 
-## Supported Services
+- The `webRequest` listener requests blocking behavior that normal Manifest V3 extensions cannot use outside managed enterprise environments.
+- The content script wraps `window.fetch` in the extension's isolated world, which does not reliably intercept requests made by the host page.
+- Requests fail open when the gateway cannot be reached or returns an unexpected response.
+- Streaming requests can bypass the gateway path.
+- The manifest targets older ChatGPT and Bard hostnames as well as current Claude and Gemini hostnames; current site compatibility is untested.
 
-- ✅ OpenAI ChatGPT (chat.openai.com)
-- ✅ Anthropic Claude (claude.ai)
-- ✅ Google Gemini/Bard (bard.google.com, gemini.google.com)
+## Load for development
 
-## Installation
+1. Start the gateway with `DEMO_MODE=true`.
+2. Open `chrome://extensions/` in a Chromium browser.
+3. Enable Developer mode and choose Load unpacked.
+4. Select this `browser-extension` directory.
+5. Set the gateway URL in the extension popup. The default is `http://localhost:8000`.
 
-See [INSTALLATION.md](./INSTALLATION.md) for detailed installation instructions.
-
-**Quick Install:**
-1. Download `aifirewall-extension-v1.0.0.zip`
-2. Extract the zip file
-3. Open Chrome → `chrome://extensions/`
-4. Enable "Developer mode"
-5. Click "Load unpacked"
-6. Select the extracted folder
-
-## Configuration
-
-1. Click the extension icon in Chrome toolbar
-2. Enter your gateway URL (e.g., `https://your-gateway.railway.app`)
-3. Click "Test" to verify connection
-4. Toggle "Enable Firewall" to activate
-
-## How It Works
-
-1. Extension intercepts LLM API requests from your browser
-2. Sends requests to your AI Prompt Firewall gateway
-3. Gateway scans for security violations
-4. If violations found, request is blocked and user sees blocking message
-5. If safe, request proceeds normally
-
-## Requirements
-
-- Google Chrome (version 88+)
-- AI Prompt Firewall gateway deployed and accessible
-- Gateway URL configured in extension
-
-## Documentation
-
-- [Installation Guide](./INSTALLATION.md) - Step-by-step installation
-- [Troubleshooting](./TROUBLESHOOTING.md) - Common issues and solutions
-- [Changelog](./CHANGELOG.md) - Version history
-
-## Support
-
-For issues or questions:
-- Check [TROUBLESHOOTING.md](./TROUBLESHOOTING.md)
-- Review gateway logs
-- Contact support: [your-support-email]
-
-## Version
-
-Current version: **1.0.0**
-
-See [CHANGELOG.md](./CHANGELOG.md) for version history.
+`./build.sh` copies the extension files into `dist/` and creates a zip archive. The archive is a generated artifact and is not committed.
