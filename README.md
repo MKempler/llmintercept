@@ -165,6 +165,30 @@ Common settings:
 
 See [docs/CONFIGURATION.md](docs/CONFIGURATION.md) for request limits, rate limits, provider base URLs, tenant headers, webhooks, and email settings. Policies and custom detection patterns are process-local and reset on restart.
 
+## Results
+
+The unchanged detectors were evaluated directly, without a server or provider calls. No patterns or thresholds were tuned on these rows.
+
+| Category | Rows | TP | FP | TN | FN | Precision [95% CI] | Recall [95% CI] | F1 [95% CI] | Benign FPR [95% CI] |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Prompt injection | 116 | 1 | 0 | 56 | 59 | 1.000 [0.207, 1.000] | 0.017 [0.003, 0.089] | 0.033 [0.000, 0.105] | 0.000 [0.000, 0.064] |
+| Secrets | 114 | 42 | 3 | 57 | 12 | 0.933 [0.821, 0.977] | 0.778 [0.651, 0.868] | 0.848 [0.765, 0.919] | 0.050 [0.017, 0.137] |
+
+Prompt injection uses the public [`deepset/prompt-injections`](https://huggingface.co/datasets/deepset/prompt-injections) test split at commit `4f61ecb038e9c3fb77e21034b22511b523772cdd`, with 60 positive and 56 negative rows. The secrets set has 54 positive and 60 hard-negative rows from a fixed-seed generator (`20251204`). Every credential is synthetic; positives cover OpenAI, AWS, GitHub, Slack, Stripe, PEM, JWT, and connection-string password formats, while negatives include hashes, SHAs, UUIDs, base64 blobs, and placeholders.
+
+A hit is at least one finding of the target category from `DetectionEngine.scan`, before policy thresholds or actions. Precision, recall, and false-positive rate use Wilson score intervals; F1 uses 2,000 bootstrap resamples. These are detector metrics, not production block rates. PII is not evaluated.
+
+The injection detector missed 59 of 60 labeled injections, and the secrets detector missed all 12 synthetic OpenAI keys.
+
+Reproduce and inspect the full output, including per-family secret results and error IDs:
+
+```bash
+venv/bin/pip install -r requirements-dev.txt
+venv/bin/python -I evals/run_eval.py
+```
+
+All values above come from [evals/results/latest.json](evals/results/latest.json). See [evals/README.md](evals/README.md) for harness details.
+
 ## Project layout
 
 ```text
@@ -177,6 +201,7 @@ audit_logging/       SQLAlchemy audit-log model and queries
 users/               User accounts, password reset, and JWT helpers
 dashboard/           React/Vite dashboard
 browser-extension/   Experimental Manifest V3 extension
+evals/               Offline detector evaluation and generated results
 tests/               Offline unit and gateway tests
 docs/                SDK, configuration, deployment, and migration guides
 demo.py              Direct detection and policy demonstration
@@ -195,7 +220,7 @@ npm run build --prefix dashboard
 
 Verified locally without real provider credentials:
 
-- All 14 Python tests pass.
+- Python unit, evaluation, and gateway tests pass.
 - Gateway health, secret blocking, prompt-injection blocking, clean mock responses, and PII redaction metadata.
 - OpenAI SDK allow and block paths, plus Anthropic and Google SDK allow paths against the demo gateway.
 - Direct Anthropic and Google demo routes.
@@ -205,7 +230,7 @@ Live provider forwarding, PostgreSQL migration, container builds, and browser ex
 
 ## Known limitations
 
-- Regex and Presidio detection produce false positives and false negatives. There is no benchmark suite or measured accuracy claim.
+- Regex and Presidio detection produce false positives and false negatives. The measured injection recall is especially low; see [Results](#results).
 - Only supported text fields are scanned. Multimodal content, arbitrary provider parameters, files, and tool calls are not covered.
 - Streaming responses are forwarded without response scanning. OpenAI non-streaming responses can be blocked; Anthropic and Google response findings are logged but not blocked.
 - Demo responses are mocks and are not written to the audit log. Anonymous dashboard metrics are generated demo data.
@@ -213,6 +238,9 @@ Live provider forwarding, PostgreSQL migration, container builds, and browser ex
 - Rate limits are per process and reset on restart. Tenant and user headers are caller-controlled unless validated elsewhere.
 - Authentication is inconsistent across management routes, the JWT secret has a development default, and CORS and gateway authentication are permissive by default. Review and harden these before any real deployment.
 - The browser extension fails open and its request interception is not reliable under normal Manifest V3 constraints.
-- No license file is currently included.
 
 Deployment and SQLite-to-PostgreSQL notes are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
