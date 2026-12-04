@@ -4,12 +4,12 @@ A security layer that sits between your applications and AI models, automaticall
 
 ## Features
 
-- 🔒 **Secrets Detection** - Blocks API keys, passwords, tokens before they reach LLMs
-- 🛡️ **PII Protection** - Detects and blocks SSN, emails, credit cards, phone numbers
-- 🚫 **Prompt Injection Defense** - Catches jailbreak attempts and prompt injection attacks
-- 📊 **Real-time Dashboard** - Monitor violations, manage policies, view audit logs
-- 🔌 **Easy Integration** - Drop-in SDK replacement for OpenAI, Anthropic, and Google clients
-- 🌐 **Multi-LLM Support** - Works with ChatGPT, Claude, Gemini, and more
+- **Secrets Detection**: Blocks API keys, passwords, tokens before they reach LLMs
+- **PII Protection**: Detects and blocks SSN, emails, credit cards, phone numbers
+- **Prompt Injection Defense**: Catches jailbreak attempts and prompt injection attacks
+- **Real-time Dashboard**: Monitor violations, manage policies, view audit logs
+- **Easy Integration**: Drop-in SDK replacement for OpenAI, Anthropic, and Google clients
+- **Multi-LLM Support**: Works with ChatGPT, Claude, Gemini, and more
 
 ## Quick Start
 
@@ -92,11 +92,11 @@ response = client.models.generate_content(
 
 ## Architecture
 
-- **Gateway** - FastAPI proxy server that intercepts LLM API calls (OpenAI, Anthropic, Google)
-- **Detection Engine** - Scans for secrets, PII, and prompt injection patterns (LLM-agnostic)
-- **Policy Engine** - Enforces block/redact/allow rules (works for all LLMs)
-- **Dashboard** - Web UI for monitoring and management
-- **SDK** - Python clients for OpenAI, Anthropic, and Google
+- **Gateway**: FastAPI proxy server that intercepts LLM API calls (OpenAI, Anthropic, Google)
+- **Detection Engine**: Scans for secrets, PII, and prompt injection patterns (LLM-agnostic)
+- **Policy Engine**: Enforces block/redact/allow rules (works for all LLMs)
+- **Dashboard**: Web UI for monitoring and management
+- **SDK**: Python clients for OpenAI, Anthropic, and Google
 
 ## Development
 
