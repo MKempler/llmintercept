@@ -16,6 +16,7 @@ setup(
     py_modules=[],
     classifiers=[
         "Development Status :: 4 - Beta",
+        "License :: OSI Approved :: MIT License",
         "Intended Audience :: Developers",
         "Topic :: Software Development :: Libraries :: Python Modules",
         "Topic :: Security",
